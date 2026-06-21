@@ -1,0 +1,11 @@
+flowchart LR
+  UI["Renderer UI"] --> Preload["Preload API"]
+  Preload --> IPC["Typed IPC Router"]
+  IPC --> Controllers["Controllers"]
+  Controllers --> Services["Domain Services"]
+  Services --> Repositories["SQLite Repositories"]
+  Services --> Runtime["Electron Runtime"]
+  Services --> Registry["Process Registry"]
+  Services --> Sidecar["Optional Native Sidecar"]
+  Services --> Events["Event Bus"]
+  Events --> Preload

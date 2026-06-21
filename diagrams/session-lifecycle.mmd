@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Starting: start(profileId)
+  Starting --> Running: window ready
+  Starting --> Error: startup failure
+  Running --> Stopping: stop(profileId)
+  Running --> Error: runtime failure
+  Stopping --> Idle: cleanup complete
+  Error --> Idle: cleanup complete
